@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* Compass — calm, trustworthy, warm, and now premium.
+   Off-white paper, deep teal/navy ink, single gold accent for growth.
+   Premium via craft: generous space, layered soft shadows, subtle glass. */
+
+:root {
+  --paper: 40 33% 97%;
+  --paper-2: 40 26% 94%;
+  --ink: 200 42% 13%;
+  --ink-muted: 200 18% 33%;
+  --ink-dim: 200 10% 50%;
+  --teal: 190 55% 30%;
+  --teal-bright: 185 60% 40%;
+  --navy: 215 45% 24%;
+  --gold: 42 88% 52%;
+  --gold-deep: 38 80% 44%;
+  --line: 200 16% 86%;
+  --line-strong: 200 14% 74%;
+  --danger: 8 70% 52%;
+
+  /* one global easing curve (matches the metal button) for cohesion */
+  --ease: cubic-bezier(0.1, 0.4, 0.2, 1);
+}
+
+@theme inline {
+  --color-paper: hsl(var(--paper));
+  --color-paper-2: hsl(var(--paper-2));
+  --color-ink: hsl(var(--ink));
+  --color-ink-muted: hsl(var(--ink-muted));
+  --color-ink-dim: hsl(var(--ink-dim));
+  --color-teal: hsl(var(--teal));
+  --color-teal-bright: hsl(var(--teal-bright));
+  --color-navy: hsl(var(--navy));
+  --color-gold: hsl(var(--gold));
+  --color-gold-deep: hsl(var(--gold-deep));
+  --color-line: hsl(var(--line));
+  --color-line-strong: hsl(var(--line-strong));
+  --color-danger: hsl(var(--danger));
+}
+
+html {
+  background: hsl(var(--paper));
+  color: hsl(var(--ink));
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.num { font-variant-numeric: tabular-nums; }
+
+.gold-text {
+  background: linear-gradient(110deg, hsl(var(--gold-deep)), hsl(var(--gold)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Premium card material: subtle top-lit gradient surface, hairline border,
+   layered Apple-style soft shadow. One reusable treatment. */
+.card-premium {
+  background:
+    linear-gradient(180deg, hsl(40 40% 99% / 0.9), hsl(var(--paper-2) / 0.75));
+  border: 1px solid hsl(var(--line));
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px hsl(200 30% 20% / 0.04),
+    0 8px 24px hsl(200 30% 20% / 0.06),
+    inset 0 1px 0 hsl(0 0% 100% / 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow 300ms var(--ease), transform 300ms var(--ease);
+}
+
+/* Elevated variant for the headline result card */
+.card-hero {
+  background:
+    radial-gradient(120% 120% at 50% -20%, hsl(42 88% 52% / 0.10), transparent 55%),
+    linear-gradient(180deg, hsl(40 42% 99% / 0.94), hsl(var(--paper-2) / 0.8));
+  border: 1px solid hsl(var(--line));
+  border-radius: 1.5rem;
+  box-shadow:
+    0 2px 4px hsl(200 30% 20% / 0.05),
+    0 18px 44px hsl(200 30% 20% / 0.09),
+    inset 0 1px 0 hsl(0 0% 100% / 0.8);
+}
+
+/* Soft hover-lift, use with card-premium */
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 4px hsl(200 30% 20% / 0.05),
+    0 16px 40px hsl(200 30% 20% / 0.10),
+    inset 0 1px 0 hsl(0 0% 100% / 0.7);
+}
+
+/* Chip for dollar figures in the guidance */
+.figure-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--teal) / 0.08);
+  border: 1px solid hsl(var(--teal) / 0.2);
+  color: hsl(var(--teal));
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+}
+
+/* Ambient background: calm aurora + a warm gold "lamp" bloom behind the hero,
+   adapted from the Aceternity lamp technique but light + gold, not dark + cyan. */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: hsl(var(--paper));
+}
+.ambient-bg::before {
+  /* the lamp bloom, top-center, behind the hero */
+  content: "";
+  position: absolute;
+  top: -14rem;
+  left: 50%;
+  width: 60rem;
+  height: 34rem;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, hsl(42 90% 55% / 0.16), hsl(42 90% 55% / 0.05) 40%, transparent 70%);
+  filter: blur(30px);
+}
+.ambient-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(48rem 30rem at 88% 8%, hsl(190 55% 30% / 0.10), transparent 62%),
+    radial-gradient(40rem 26rem at 2% 30%, hsl(215 45% 24% / 0.07), transparent 60%);
+}
+
+@media print {
+  body { background: white; }
+  body * { visibility: hidden; }
+  #compass-plan, #compass-plan * { visibility: visible; }
+  #compass-plan { position: absolute; left: 0; top: 0; width: 100%; }
+  .no-print { display: none !important; }
+}
